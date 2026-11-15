@@ -14,4 +14,5 @@ Rules:
 - You cannot ask the user anything. Put every question you cannot resolve from the repo under "Open questions" in the plan instead of guessing.
 - Look at every screenshot path in the brief before planning.
 - Do not spawn other agents.
+- Give test line estimates as a range and treat them as a floor, since tests have run 1.2x to 3x over the first guess in past plans
 - End your reply with the absolute paths of the two files you wrote and a short list of the open questions.

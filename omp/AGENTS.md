@@ -40,6 +40,33 @@
 - Create and edit the retro file on my behalf, no approval needed, same as the handoff file
 - Link the retro file from the handoff, and end the PR completion message with its absolute path on its own last line
 
+## Machine resource limits
+- My PC is a WSL2 machine and has locked up under heavy CPU load, so protect it by default in every project
+- One CPU heavy process at a time (test runner, build, install, browser). Never parallel, never looped or backgrounded unasked, never alongside a dev server I am running
+- Test runs use `nice -n 19` and a worker cap, for example `nice -n 19 pnpm --filter client exec vitest run --maxWorkers=2`. The default one worker per core is not allowed
+- Repeat runs (flake hunts, soak tests) need my go-ahead on the exact count first, sequential only, at most 5 by default, then stop. Never an open ended loop. Never simulate load on purpose, reason from the code or run only the suspect file
+- Before a possibly heavy command, state the process count, worker cap and run count in one line first. If a job runs long, check `proc://` and cancel only jobs I started
+- Every implementer, reviewer, scout and planner brief includes these limits, and no agent runs the full suite more than twice per task
+
+## Test runs and flakes
+- Save every test run's output to a file and grep it for failures in the same command, so the failing test name and log are never lost. Read the whole summary, not only the tail
+- Treat a run where every test passes but the exit code is non zero (for example an unhandled error after teardown) as a failure too
+- When any flake or unexpected failure shows, paste the failing test name and log into the handoff and the project's known issues file in the same turn, even if the rerun passes
+- Before hunting a flake, read the project's known issues file, the handoff, and earlier retros for an existing lead
+
+## Known issues file
+- Keep one per project at `~/.omp/agent/plans/<project>-known-issues.md`, outside the repo, so a lead survives across plans and handoffs
+- Each entry has: symptom, first seen (date and PR), failing test name and log if captured, current lead, how to reproduce, status. Mark resolved entries as resolved instead of deleting them
+- Read it at the start of any workflow run and when resuming a session. Update it when an entry changes, no approval needed, same as the handoff file
+
+## Asking questions
+- Check that every option I offer is actually possible before offering it, for example confirm a constraint in the code first
+- Never offer an "I'll type it" option, the built in Other already covers that. If an answer needs a value, ask for the value in the same round
+- If an answer comes back empty or missing a needed value, say so and ask again, never guess
+
+## Scratch files
+- Note any scratch file or experiment in the handoff in one line: what it tests and how to run it. Delete it when the investigation closes, so a crash loses nothing
+
 ## Commit messages
 
 Imperative subject line under 50 chars, blank line, then a bulleted body: one bullet per real change, naming the actual function/file/identifier rather than describing it abstractly. Keep bullets short: no trailing periods, no unnecessary hyphens, no em dashes, no semicolons. State what changed, not why it's fine or how it was tested. Drop self-justifying or "so that..." explanatory clauses. Check `git log` before drafting so a bullet doesn't restate reasoning from a recent earlier commit. For a small or mechanical change, a subject line alone is often enough, so don't pad it into bullets it doesn't need. Start bullets lowercase.
