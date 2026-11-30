@@ -9,6 +9,7 @@ require("mason-lspconfig").setup({
     "eslint",
     "html", -- HTML
     "cssls", -- CSS
+    "pyright", -- Python
   },
 })
 
@@ -77,5 +78,10 @@ vim.lsp.config("cssls", {
   capabilities = capabilities,
 })
 
+vim.lsp.config("pyright", {
+  on_attach = on_attach,
+  capabilities = capabilities,
+})
+
 -- Enable the servers so they can start automatically
-vim.lsp.enable({ "ts_ls", "eslint", "html", "cssls" })
+vim.lsp.enable({ "ts_ls", "eslint", "html", "cssls", "pyright" })
