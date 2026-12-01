@@ -64,6 +64,14 @@
 - Never offer an "I'll type it" option, the built in Other already covers that. If an answer needs a value, ask for the value in the same round
 - If an answer comes back empty or missing a needed value, say so and ask again, never guess
 
+## Grilling
+- When grilling me (the `grilling` skill, `/grill-me`, or any grill trigger phrase), ask exactly one question per turn, then wait for my answer
+- This overrides the skill's "ask the whole frontier in one round" rule. Still keep the numbered format, the recommended answer, and the "yes accepts it" wording
+- Pick the next question from the frontier by which answer unblocks the most other decisions. Hold the rest back until it is their turn
+- Dispatch fact-finding sub-agents as before, and ask the next question while they run
+- Record grill decisions in the decisions file (`~/.omp/agent/plans/<project>-grill-decisions.md`) in batches, not after every answer. Write after about every 5 answered questions, or immediately when I say I am pausing, stopping, or coming back later
+- Between writes, keep the answers in the conversation and do not narrate the file as a step. At each write, add all new decisions at once and refresh the status line and the open items
+
 ## Scratch files
 - Note any scratch file or experiment in the handoff in one line: what it tests and how to run it. Delete it when the investigation closes, so a crash loses nothing
 
