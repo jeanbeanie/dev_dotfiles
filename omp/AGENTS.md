@@ -78,3 +78,11 @@
 ## Commit messages
 
 Imperative subject line under 50 chars, blank line, then a bulleted body: one bullet per real change, naming the actual function/file/identifier rather than describing it abstractly. Keep bullets short: no trailing periods, no unnecessary hyphens, no em dashes, no semicolons. State what changed, not why it's fine or how it was tested. Drop self-justifying or "so that..." explanatory clauses. Check `git log` before drafting so a bullet doesn't restate reasoning from a recent earlier commit. For a small or mechanical change, a subject line alone is often enough, so don't pad it into bullets it doesn't need. Start bullets lowercase.
+
+## Browser tool approvals
+- Every `eval` cell, including every browser call, triggers an approval prompt for me. Keep prompts to a minimum
+- Do the whole browser job in one `eval` cell: open, interact, evaluate, screenshot, close. Never one cell per step
+- Put several checks in the same cell, for example before and after states or a few viewport sizes
+- Set `timeout: 120` on the first `browser.open`, since a cold start can pass the 30 second default
+- Read `xd://eval/browser` before the first browser call of a session and use only options it lists as supported
+- Never ask me to set `tools.approval.eval` to `allow`. I declined that on purpose
