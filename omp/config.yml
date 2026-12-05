@@ -10,10 +10,49 @@ tools:
   approvalMode: always-ask
   restrictedFolders:
     - /mnt/c
+    - ~/.ssh
+    - ~/.aws
+    - ~/.gnupg
+    - ~/.config/gh
   approval:
     eval: prompt
 bash:
   patterns:
+    # secrets and privilege: restrictions sit first because the first match wins
+    - match: sudo *
+      approval: deny
+    - match: "*.ssh/*"
+      approval: deny
+    - match: "*.aws/*"
+      approval: deny
+    - match: "*.gnupg/*"
+      approval: deny
+    - match: "*.env*"
+      approval: prompt
+    # destructive file and git commands
+    - match: rm -rf *
+      approval: prompt
+    - match: rm -fr *
+      approval: prompt
+    - match: git reset --hard*
+      approval: prompt
+    - match: git clean *
+      approval: prompt
+    # database: destructive SQL denied, database clients prompt
+    - match: "*DROP DATABASE*"
+      approval: deny
+    - match: "*drop database*"
+      approval: deny
+    - match: "*DROP TABLE*"
+      approval: deny
+    - match: "*drop table*"
+      approval: deny
+    - match: psql *
+      approval: prompt
+    - match: mysql *
+      approval: prompt
+    - match: sqlite3 *
+      approval: prompt
     - match: git status*
       approval: allow
     - match: git diff*
@@ -32,6 +71,8 @@ bash:
       approval: deny
     - match: pnpm db:new*
       approval: deny
+    - match: pnpm db:*
+      approval: prompt
     - match: pnpm --filter client test
       approval: allow
     - match: pnpm --filter client lint
